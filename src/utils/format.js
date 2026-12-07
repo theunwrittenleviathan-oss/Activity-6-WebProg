@@ -1,11 +1,6 @@
 // Danly Dela Cruz, danlydelacruz@gmail.com
 // Small helper functions used by more than one component.
 
-// 450 -> "₱450.00"
-export function formatPeso(amount) {
-  return '₱' + amount.toFixed(2)
-}
-
 // Today as yyyy-mm-dd (the format <input type="date"> uses)
 export function todayString() {
   const d = new Date()

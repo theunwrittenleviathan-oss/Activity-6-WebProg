@@ -1,10 +1,10 @@
 // Danly Dela Cruz, danlydelacruz@gmail.com
-// Reservation page. The form state (guests, date, time) lives here so the form fields and the
-// time-slot buttons stay in sync ("lifting state up").
+// Reservation page (step 10): adds the time-slot buttons, date validation and a confirmation text.
+// The form state (guests, date, time) lives here so the form fields and the time-slot buttons stay in sync
+// ("lifting state up").
 import { useState } from 'react'
 import Breadcrumb from '../components/Breadcrumb.jsx'
 import Button from '../components/Button.jsx'
-import Modal from '../components/Modal.jsx'
 import ReservationForm from '../components/ReservationForm.jsx'
 import TimeSlots from '../components/TimeSlots.jsx'
 import { timeSlots } from '../data/reservation.js'
@@ -21,7 +21,7 @@ export default function Reservation() {
   const [date, setDate] = useState(today)
   const [time, setTime] = useState(timeSlots[0])
   const [dateError, setDateError] = useState(false)
-  const [confirmation, setConfirmation] = useState('') // empty string = modal closed
+  const [confirmation, setConfirmation] = useState('') // empty string = nothing to show
 
   function handleDateChange(value) {
     setDate(value)
@@ -63,11 +63,10 @@ export default function Reservation() {
         <Button variant="creamFill" size="lg" className="mt-6 w-full" onClick={handleReserve}>
           Reserve now
         </Button>
-      </div>
 
-      <Modal open={confirmation !== ''} title="Reservation confirmed" onClose={() => setConfirmation('')}>
-        <p className="mb-0">{confirmation}</p>
-      </Modal>
+        {/* Temporary confirmation text. Step 11 replaces it with a Modal. */}
+        {confirmation !== '' && <p className="mt-6 mb-0">{confirmation}</p>}
+      </div>
     </div>
   )
 }
