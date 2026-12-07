@@ -1,7 +1,9 @@
 // Danly Dela Cruz, danlydelacruz@gmail.com
-// Order page (step 14): the cart. "cart" is state; the count and total are calculated from it.
-import { useState } from 'react'
+// Order page (step 15): adds the slide-in cart panel with quantity buttons and remove.
+// All the shared state lives here and is passed down to the child components through props.
+import { useCallback, useState } from 'react'
 import CartBar from '../components/CartBar.jsx'
+import CartPanel from '../components/CartPanel.jsx'
 import MenuSwitcher from '../components/MenuSwitcher.jsx'
 import ProductCard from '../components/ProductCard.jsx'
 import { menus, products } from '../data/menu.js'
@@ -10,6 +12,9 @@ export default function Order() {
   const [menuKey, setMenuKey] = useState('cakes')
   const [activeTab, setActiveTab] = useState(menus.cakes.tabs[0])
   const [cart, setCart] = useState([]) // [{ id, qty }]
+  const [cartOpen, setCartOpen] = useState(false)
+
+  const closeCart = useCallback(() => setCartOpen(false), [])
 
   // --- derived data (no extra state needed) ---
   const visibleProducts = products.filter((p) => p.tab === activeTab) // the tab filter
@@ -29,6 +34,22 @@ export default function Order() {
         ? prev.map((c) => (c.id === id ? { ...c, qty: c.qty + 1 } : c))
         : [...prev, { id, qty: 1 }],
     )
+  }
+
+  function changeQty(id, amount) {
+    // quantity below 1 removes the item
+    setCart((prev) => prev.map((c) => (c.id === id ? { ...c, qty: c.qty + amount } : c)).filter((c) => c.qty >= 1))
+  }
+
+  function removeItem(id) {
+    setCart((prev) => prev.filter((c) => c.id !== id))
+  }
+
+  function placeOrder() {
+    // (Step 16 adds the toast messages here.)
+    if (cart.length === 0) return
+    setCart([])
+    setCartOpen(false)
   }
 
   return (
@@ -58,7 +79,16 @@ export default function Order() {
         </div>
       </div>
 
-      <CartBar count={count} total={total} />
+      <CartBar count={count} total={total} onOpen={() => setCartOpen(true)} />
+      <CartPanel
+        open={cartOpen}
+        items={cartItems}
+        total={total}
+        onClose={closeCart}
+        onChangeQty={changeQty}
+        onRemove={removeItem}
+        onPlaceOrder={placeOrder}
+      />
     </div>
   )
 }
