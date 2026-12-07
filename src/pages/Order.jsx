@@ -1,23 +1,15 @@
 // Danly Dela Cruz, danlydelacruz@gmail.com
-// Order page. All the shared state (current menu, tab, cart, cart panel, toast) lives here and is passed
-// down to the child components through props ("lifting state up").
-import { useCallback, useState } from 'react'
+// Order page (step 14): the cart. "cart" is state; the count and total are calculated from it.
+import { useState } from 'react'
 import CartBar from '../components/CartBar.jsx'
-import CartPanel from '../components/CartPanel.jsx'
 import MenuSwitcher from '../components/MenuSwitcher.jsx'
 import ProductCard from '../components/ProductCard.jsx'
-import Toast from '../components/Toast.jsx'
 import { menus, products } from '../data/menu.js'
 
 export default function Order() {
   const [menuKey, setMenuKey] = useState('cakes')
   const [activeTab, setActiveTab] = useState(menus.cakes.tabs[0])
   const [cart, setCart] = useState([]) // [{ id, qty }]
-  const [cartOpen, setCartOpen] = useState(false)
-  const [toast, setToast] = useState(null) // { id, type, message } or null
-
-  const closeToast = useCallback(() => setToast(null), [])
-  const closeCart = useCallback(() => setCartOpen(false), [])
 
   // --- derived data (no extra state needed) ---
   const visibleProducts = products.filter((p) => p.tab === activeTab) // the tab filter
@@ -37,25 +29,6 @@ export default function Order() {
         ? prev.map((c) => (c.id === id ? { ...c, qty: c.qty + 1 } : c))
         : [...prev, { id, qty: 1 }],
     )
-  }
-
-  function changeQty(id, amount) {
-    // quantity below 1 removes the item
-    setCart((prev) => prev.map((c) => (c.id === id ? { ...c, qty: c.qty + amount } : c)).filter((c) => c.qty >= 1))
-  }
-
-  function removeItem(id) {
-    setCart((prev) => prev.filter((c) => c.id !== id))
-  }
-
-  function placeOrder() {
-    if (cart.length === 0) {
-      setToast({ id: Date.now(), type: 'warning', message: 'Your cart is empty.' })
-      return
-    }
-    setCart([])
-    setCartOpen(false)
-    setToast({ id: Date.now(), type: 'success', message: 'Order placed, thank you!' })
   }
 
   return (
@@ -85,17 +58,7 @@ export default function Order() {
         </div>
       </div>
 
-      <CartBar count={count} total={total} onOpen={() => setCartOpen(true)} />
-      <CartPanel
-        open={cartOpen}
-        items={cartItems}
-        total={total}
-        onClose={closeCart}
-        onChangeQty={changeQty}
-        onRemove={removeItem}
-        onPlaceOrder={placeOrder}
-      />
-      {toast && <Toast key={toast.id} type={toast.type} message={toast.message} onClose={closeToast} />}
+      <CartBar count={count} total={total} />
     </div>
   )
 }
