@@ -1,10 +1,9 @@
 // Danly Dela Cruz, danlydelacruz@gmail.com
-// One menu item. Receives the product object and an onAdd callback through props.
+// One menu item (step 12). Receives the product object through props. The "+" button is added in step 14.
 import { formatPeso } from '../utils/format.js'
-import Button from './Button.jsx'
 
-export default function ProductCard({ product, onAdd }) {
-  const { id, name, desc, price, img } = product
+export default function ProductCard({ product }) {
+  const { name, desc, price, img } = product
 
   return (
     <div className="flex h-full rounded-md border border-cream">
@@ -18,16 +17,6 @@ export default function ProductCard({ product, onAdd }) {
         <div className="aspect-square">
           <img src={`/images/${img}`} alt={name} className="h-full w-full object-cover" />
         </div>
-        <Button
-          variant="creamFill"
-          size="sm"
-          square
-          className="absolute right-0 bottom-0"
-          aria-label={`Add ${name}`}
-          onClick={() => onAdd(id)}
-        >
-          +
-        </Button>
       </div>
     </div>
   )
