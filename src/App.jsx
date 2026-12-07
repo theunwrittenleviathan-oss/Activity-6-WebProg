@@ -1,21 +1,11 @@
 // Danly Dela Cruz, danlydelacruz@gmail.com
-// App: defines the routes. Layout (Navbar + Footer) wraps every page through <Outlet />.
-import { Route, Routes } from 'react-router'
-import Layout from './components/Layout.jsx'
-import Home from './pages/Home.jsx'
-import NotFound from './pages/NotFound.jsx'
-import Order from './pages/Order.jsx'
-import Reservation from './pages/Reservation.jsx'
-
+// Step 1: a simple page to prove that Vite, React and Tailwind are all working.
 export default function App() {
   return (
-    <Routes>
-      <Route element={<Layout />}>
-        <Route index element={<Home />} />
-        <Route path="reservation" element={<Reservation />} />
-        <Route path="order" element={<Order />} />
-        <Route path="*" element={<NotFound />} />
-      </Route>
-    </Routes>
+    <div className="container-bs py-12 text-center">
+      <img src="/images/logo.png" alt="Bakebox logo" className="mx-auto mb-6 h-[60px]" />
+      <h1 className="text-display-1 font-normal">Bakebox</h1>
+      <p className="text-xl">Vite + React + Tailwind CSS is working.</p>
+    </div>
   )
 }
