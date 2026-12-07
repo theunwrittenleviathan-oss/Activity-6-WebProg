@@ -1,17 +1,8 @@
 // Danly Dela Cruz, danlydelacruz@gmail.com
-// Text and images for the Home page.
+// Data for the Home page. (More is added in the next steps.)
 export const slides = [
   { id: 1, src: '/images/hero-bread.jpg', alt: 'Fresh bread' },
   { id: 2, src: '/images/order-hero.jpg', alt: 'Cakes and pastries' },
-]
-
-export const exploreItems = [
-  { id: 1, title: 'Custom Cakes', description: 'Tailored for your special moments' },
-  { id: 2, title: 'Themed Cakes', description: 'Personalized designs for every theme' },
-  { id: 3, title: 'Wedding Cakes', description: 'Elegance for your big day' },
-  { id: 4, title: 'Birthday Cakes', description: 'Make wishes come true with our cakes' },
-  { id: 5, title: 'Anniversary Cakes', description: 'Celebrate love with our exquisite designs' },
-  { id: 6, title: 'Cupcake Towers', description: 'A fun and delightful treat for any event' },
 ]
 
 export const aboutIntro =
