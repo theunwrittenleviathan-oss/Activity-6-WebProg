@@ -1,61 +1,21 @@
 // Danly Dela Cruz, danlydelacruz@gmail.com
-// Order page. All the shared state (current menu, tab, cart, cart panel, toast) lives here and is passed
-// down to the child components through props ("lifting state up").
-import { useCallback, useState } from 'react'
-import CartBar from '../components/CartBar.jsx'
-import CartPanel from '../components/CartPanel.jsx'
+// Order page (step 13): the menu dropdown and category tabs now filter the products.
+// The state (current menu and tab) lives here and is passed to MenuSwitcher through props.
+import { useState } from 'react'
 import MenuSwitcher from '../components/MenuSwitcher.jsx'
 import ProductCard from '../components/ProductCard.jsx'
-import Toast from '../components/Toast.jsx'
 import { menus, products } from '../data/menu.js'
 
 export default function Order() {
   const [menuKey, setMenuKey] = useState('cakes')
   const [activeTab, setActiveTab] = useState(menus.cakes.tabs[0])
-  const [cart, setCart] = useState([]) // [{ id, qty }]
-  const [cartOpen, setCartOpen] = useState(false)
-  const [toast, setToast] = useState(null) // { id, type, message } or null
 
-  const closeToast = useCallback(() => setToast(null), [])
-  const closeCart = useCallback(() => setCartOpen(false), [])
-
-  // --- derived data (no extra state needed) ---
+  // derived data (no extra state needed)
   const visibleProducts = products.filter((p) => p.tab === activeTab) // the tab filter
-  const cartItems = cart.map((c) => ({ ...products.find((p) => p.id === c.id), qty: c.qty }))
-  const count = cartItems.reduce((sum, item) => sum + item.qty, 0)
-  const total = cartItems.reduce((sum, item) => sum + item.qty * item.price, 0)
 
-  // --- event handlers ---
   function chooseMenu(key) {
     setMenuKey(key)
     setActiveTab(menus[key].tabs[0]) // jump to the first tab of the new menu
-  }
-
-  function addToCart(id) {
-    setCart((prev) =>
-      prev.some((c) => c.id === id)
-        ? prev.map((c) => (c.id === id ? { ...c, qty: c.qty + 1 } : c))
-        : [...prev, { id, qty: 1 }],
-    )
-  }
-
-  function changeQty(id, amount) {
-    // quantity below 1 removes the item
-    setCart((prev) => prev.map((c) => (c.id === id ? { ...c, qty: c.qty + amount } : c)).filter((c) => c.qty >= 1))
-  }
-
-  function removeItem(id) {
-    setCart((prev) => prev.filter((c) => c.id !== id))
-  }
-
-  function placeOrder() {
-    if (cart.length === 0) {
-      setToast({ id: Date.now(), type: 'warning', message: 'Your cart is empty.' })
-      return
-    }
-    setCart([])
-    setCartOpen(false)
-    setToast({ id: Date.now(), type: 'success', message: 'Order placed, thank you!' })
   }
 
   return (
@@ -80,22 +40,10 @@ export default function Order() {
         <h2 className="mb-6">{menus[menuKey].title}</h2>
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
           {visibleProducts.map((product) => (
-            <ProductCard key={product.id} product={product} onAdd={addToCart} />
+            <ProductCard key={product.id} product={product} />
           ))}
         </div>
       </div>
-
-      <CartBar count={count} total={total} onOpen={() => setCartOpen(true)} />
-      <CartPanel
-        open={cartOpen}
-        items={cartItems}
-        total={total}
-        onClose={closeCart}
-        onChangeQty={changeQty}
-        onRemove={removeItem}
-        onPlaceOrder={placeOrder}
-      />
-      {toast && <Toast key={toast.id} type={toast.type} message={toast.message} onClose={closeToast} />}
     </div>
   )
 }
