@@ -1,16 +1,13 @@
 // Danly Dela Cruz, danlydelacruz@gmail.com
-// Menu data for the Order page. "products" is an array of objects rendered with .map().
-// Every product has a unique id, which React uses as the key.
-// CHANGED FROM BOOTSTRAP: the same data was in script.js, but products had no id there, so the old code used
-// the array position (index) as the id. A real id is safer: it stays the same even if the list is filtered or reordered.
+// Everything on the Order page menu. Each product has its own id.
 
-// The two menus in the dropdown. The key ('cakes' / 'bread') is what gets stored in state on the Order page.
+// The two menus in the dropdown
 export const menus = {
   cakes: { title: 'Standard Cake Menu', tabs: ['Celebration Cakes', 'Specialty Flavors', 'Decorative Designs'] },
   bread: { title: 'Bread and Pastries', tabs: ['Pastries', 'Specialties'] },
 }
 
-// "tab" says which category tab the product belongs to. The Order page filters this array by the active tab.
+// All the products. "tab" is the tab they show up in.
 export const products = [
   { id: 1, tab: 'Celebration Cakes', name: 'Classic Vanilla Cake', price: 450, img: 'vanilla-cake.jpg', desc: 'Moist vanilla sponge layered with rich buttercream, perfect for birthdays.' },
   { id: 2, tab: 'Celebration Cakes', name: 'Chocolate Fudge Cake', price: 500, img: 'chocolate-fudge.jpg', desc: 'Decadent chocolate cake filled with creamy fudge, ideal for any festive occasion.' },

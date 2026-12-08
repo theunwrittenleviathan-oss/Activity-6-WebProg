@@ -1,7 +1,5 @@
 // Danly Dela Cruz, danlydelacruz@gmail.com
-// The grid of time-slot buttons (real radio inputs, styled as buttons). Selected slot comes from props.
-// CHANGED FROM BOOTSTRAP: the old script needed two event listeners to keep the slot buttons and the
-// Time dropdown in sync. Here both read the same "time" state from Reservation.jsx, so they always match.
+// The time buttons. Picking one also changes the Time dropdown.
 export default function TimeSlots({ slots, selected, onSelect }) {
   return (
     <div>
@@ -11,14 +9,11 @@ export default function TimeSlots({ slots, selected, onSelect }) {
       <div role="radiogroup" aria-labelledby="slots-label" className="grid grid-cols-3 gap-2 md:grid-cols-5">
         {slots.map((slot, i) => (
           <div key={slot}>
-            {/* The real radio button is hidden visually (sr-only) but still works with the keyboard and screen readers.
-                "peer" lets the <label> below change its look when this radio is checked (peer-checked:...). */}
             <input
               type="radio"
               name="slot"
               id={`slot-${i}`}
               value={slot}
-              // Only the slot that equals the selected time is checked
               checked={selected === slot}
               onChange={() => onSelect(slot)}
               className="peer sr-only"

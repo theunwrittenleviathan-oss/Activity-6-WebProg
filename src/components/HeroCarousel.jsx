@@ -1,25 +1,19 @@
 // Danly Dela Cruz, danlydelacruz@gmail.com
-// Image carousel (replaces the Bootstrap carousel). useState keeps the current slide index;
-// useEffect runs the auto-slide timer, which pauses while the mouse is over the carousel.
+// The big slideshow on Home. Used to be Bootstrap's carousel.
 import { useEffect, useState } from 'react'
 import { FiChevronLeft, FiChevronRight } from 'react-icons/fi'
 
 export default function HeroCarousel({ slides, interval = 5000 }) {
-  // useState: which slide is showing (0 = first) and whether the auto-slide is paused
+  // Which slide is showing, and if it's paused
   const [index, setIndex] = useState(0)
   const [paused, setPaused] = useState(false)
   const last = slides.length - 1
 
-  // useEffect runs code AFTER the component shows on screen. Here it starts a timer that moves to the next slide.
-  // CHANGED FROM BOOTSTRAP: data-bs-ride="carousel" did this inside Bootstrap's JavaScript.
+  // Goes to the next slide every 5 seconds
   useEffect(() => {
     if (paused) return
-    // setIndex((i) => ...) uses the latest index; after the last slide it goes back to 0
     const timer = setInterval(() => setIndex((i) => (i === last ? 0 : i + 1)), interval)
-    // Cleanup: stop the old timer before a new one starts (or when the user leaves the page)
     return () => clearInterval(timer)
-    // Dependency array: the effect re-runs when one of these changes. Having "index" here means
-    // clicking an arrow or dot restarts the 5-second countdown.
   }, [paused, interval, last, index])
 
   return (
@@ -28,7 +22,6 @@ export default function HeroCarousel({ slides, interval = 5000 }) {
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
     >
-      {/* All slides sit side by side in one row. translateX(-100%) per slide moves the row to show the current one */}
       <div
         className="flex transition-transform duration-500 ease-in-out motion-reduce:transition-none"
         style={{ transform: `translateX(-${index * 100}%)` }}
@@ -38,7 +31,7 @@ export default function HeroCarousel({ slides, interval = 5000 }) {
         ))}
       </div>
 
-      {/* Dots: .map() makes one button per slide; the current one is fully visible (opacity-100) */}
+      {/* Dots */}
       <div className="absolute inset-x-[15%] bottom-0 z-10 mb-4 flex justify-center">
         {slides.map((slide, i) => (
           <button

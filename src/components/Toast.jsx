@@ -1,17 +1,14 @@
 // Danly Dela Cruz, danlydelacruz@gmail.com
-// Small message in the top-right corner. It closes itself after "duration" milliseconds.
+// The small message in the corner. Goes away after 5 seconds.
 import { useEffect } from 'react'
 
-// Colors for each toast type (the same yellow and green as Bootstrap's text-bg-warning / text-bg-success)
 const styles = {
   warning: 'bg-[#ffc107] text-black',
   success: 'bg-[#198754] text-white',
 }
 
 export default function Toast({ type, message, onClose, duration = 5000 }) {
-  // When the toast appears, start a timer that calls onClose after 5 seconds.
-  // The cleanup cancels the timer if the toast disappears early.
-  // CHANGED FROM BOOTSTRAP: bootstrap.Toast.getOrCreateInstance(...).show() handled this before.
+  // Starts the 5-second timer
   useEffect(() => {
     const timer = setTimeout(onClose, duration)
     return () => clearTimeout(timer)
