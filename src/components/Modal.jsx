@@ -4,7 +4,10 @@ import { useEffect } from 'react'
 import { HiX } from 'react-icons/hi'
 import Button from './Button.jsx'
 
+// "children" is a special prop: whatever is written between <Modal> and </Modal> is shown in the body.
+// That makes this pop-up reusable for any content, not only the reservation message.
 export default function Modal({ open, title, onClose, children }) {
+  // While the modal is open, listen for the Escape key. The cleanup removes the listener when it closes.
   useEffect(() => {
     if (!open) return
     function handleKey(e) {
@@ -14,6 +17,8 @@ export default function Modal({ open, title, onClose, children }) {
     return () => document.removeEventListener('keydown', handleKey)
   }, [open, onClose])
 
+  // Conditional rendering: when open is false, the component renders nothing at all.
+  // CHANGED FROM BOOTSTRAP: the old modal was always in the HTML and bootstrap.Modal...show() revealed it.
   if (!open) return null
 
   return (
@@ -25,6 +30,7 @@ export default function Modal({ open, title, onClose, children }) {
         role="dialog"
         aria-modal="true"
         aria-labelledby="modal-title"
+        // Clicking the dark background closes the modal, but stopPropagation() stops clicks INSIDE the box from closing it
         onClick={(e) => e.stopPropagation()}
         className="w-full max-w-[500px] rounded-lg border border-black/20 bg-cream text-brown"
       >
