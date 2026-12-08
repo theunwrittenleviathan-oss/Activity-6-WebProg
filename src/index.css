@@ -2,6 +2,9 @@
 /* Tailwind v4 setup + the Bakebox design tokens (colors, fonts, sizes) from the Bootstrap version */
 @import "tailwindcss";
 
+/* @theme: every variable here becomes Tailwind utility classes.
+   Example: --color-brown creates bg-brown, text-brown and border-brown;
+   --font-garamond creates font-garamond; --text-display-1 creates text-display-1. */
 @theme {
   /* Same breakpoints as Bootstrap, so md / lg behave like the original layout */
   --breakpoint-sm: 576px;
@@ -37,7 +40,7 @@
   --text-h3: min(calc(1.3rem + 0.6vw), 1.75rem);
   --text-h3--line-height: 1.2;
 
-  /* Animations */
+  /* Animations (used as animate-marquee and animate-fade-in) */
   --animate-marquee: marquee 40s linear infinite;
   --animate-fade-in: fade-in 0.2s ease-out;
 
@@ -56,6 +59,7 @@
   }
 }
 
+/* @utility makes our own class. "container-bs" is used in the components wherever the old HTML had class="container" */
 /* Replaces Bootstrap's .container (540 / 720 / 960 / 1140 / 1320 max widths) */
 @utility container-bs {
   width: 100%;

@@ -3,6 +3,9 @@
 import { useState } from 'react'
 
 export default function ReadMore({ intro, more }) {
+  // useState #2: is the extra paragraph open?
+  // CHANGED FROM BOOTSTRAP: the old code listened for Bootstrap's "shown" and "hidden" events
+  // events to change the link text. Now one state value controls BOTH the text and the paragraph.
   const [open, setOpen] = useState(false)
 
   return (
@@ -15,6 +18,7 @@ export default function ReadMore({ intro, more }) {
         aria-expanded={open}
         onClick={() => setOpen(!open)}
       >
+        {/* The label is decided from state, so it can never be out of sync with the paragraph */}
         {open ? 'Read Less' : 'Read More'}
       </button>
 

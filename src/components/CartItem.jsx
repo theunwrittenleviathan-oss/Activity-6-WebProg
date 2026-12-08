@@ -6,6 +6,8 @@ import { formatPeso } from '../utils/format.js'
 const qtyButton =
   'cursor-pointer rounded-sm border border-[#6c757d] px-2 py-1 text-sm text-[#6c757d] transition-colors hover:bg-[#6c757d] hover:text-white'
 
+// Gets one cart item (product info + qty) and two functions from the parent.
+// The buttons call those functions with this item's id; the parent updates the cart state.
 export default function CartItem({ item, onChangeQty, onRemove }) {
   const { id, name, price, qty } = item
 
@@ -16,6 +18,7 @@ export default function CartItem({ item, onChangeQty, onRemove }) {
         <span>{formatPeso(price)}</span>
       </div>
       <div className="mt-2 flex items-center gap-2">
+        {/* -1 / +1 change the quantity. In Order.jsx, a quantity below 1 removes the item */}
         <button type="button" className={qtyButton} aria-label="Less" onClick={() => onChangeQty(id, -1)}>
           -
         </button>

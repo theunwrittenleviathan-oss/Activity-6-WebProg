@@ -1,5 +1,6 @@
 // Danly Dela Cruz, danlydelacruz@gmail.com
 // Footer. Everything comes in through props; links and social icons are rendered with .map().
+// All the footer content arrives as props (destructured here), so the component has no hard-coded text.
 export default function Footer({ brand, iconSrc, address, phone, email, year, links, socials }) {
   return (
     <footer className="bg-cream py-12 text-brown">
@@ -13,6 +14,7 @@ export default function Footer({ brand, iconSrc, address, phone, email, year, li
 
           <div className="md:text-right">
             <ul className="mb-4">
+              {/* .map() with key: one <li> per footer link (Privacy, Terms, Refund) */}
               {links.map((link) => (
                 <li key={link.id}>
                   <a href={link.href} className="hover:underline">
@@ -27,6 +29,8 @@ export default function Footer({ brand, iconSrc, address, phone, email, year, li
               {email}
             </p>
             <div className="flex gap-4 text-2xl leading-normal md:justify-end">
+              {/* Destructuring inside .map(): each social object is split into id, name and Icon.
+                  CHANGED FROM BOOTSTRAP: <i class="bi bi-instagram"> icon fonts became react-icons components. */}
               {socials.map(({ id, name, Icon }) => (
                 <a key={id} href="#" aria-label={name} className="flex h-9 items-center">
                   <Icon />

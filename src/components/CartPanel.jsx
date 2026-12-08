@@ -6,6 +6,8 @@ import { formatPeso } from '../utils/format.js'
 import Button from './Button.jsx'
 import CartItem from './CartItem.jsx'
 
+// "open" is a boolean prop from Order.jsx. When it changes, the classes below slide the panel in or out.
+// CHANGED FROM BOOTSTRAP: data-bs-toggle="offcanvas" and bootstrap.Offcanvas...hide() did this before.
 export default function CartPanel({ open, items, total, onClose, onChangeQty, onRemove, onPlaceOrder }) {
   // Escape closes the panel while it is open
   useEffect(() => {
@@ -27,6 +29,7 @@ export default function CartPanel({ open, items, total, onClose, onChangeQty, on
         }`}
       />
 
+      {/* translate-x-full = pushed off-screen to the right; translate-x-0 = in view. transition-all animates the slide */}
       <aside
         aria-hidden={!open}
         aria-labelledby="cart-title"
@@ -45,6 +48,7 @@ export default function CartPanel({ open, items, total, onClose, onChangeQty, on
 
         <div className="flex grow flex-col overflow-y-auto p-4 pt-0">
           <div>
+            {/* Ternary: show "empty" text when there are no items, otherwise one CartItem per item (.map() with key) */}
             {items.length === 0 ? (
               <p className="my-6 text-center">Your cart is empty.</p>
             ) : (
